@@ -1,0 +1,18 @@
+# Copy to config/config.yml and edit.
+# Each "path" is the path INSIDE the container. Map your host drives to these
+# paths in docker-compose.yml (volumes section).
+
+interval_seconds: 3600     # how often to refresh the Discord message (1 hour)
+bar_width: 20              # characters in the capacity bar
+warn_percent: 80           # 🟡 at/above this usage
+critical_percent: 90       # 🔴 at/above this usage
+units: binary              # binary = GiB/TiB (matches Windows), decimal = GB/TB (matches drive labels)
+title: "💾 Disk Usage Report"
+
+drives:
+  - name: "System (C:)"
+    path: /drives/c
+  - name: "Media (D:)"
+    path: /drives/d
+  - name: "NAS Share (Z:)"
+    path: /drives/nas

@@ -1,0 +1,31 @@
+services:
+  disk-monitor:
+    build: .
+    image: discord-disk-monitor:latest
+    container_name: discord-disk-monitor
+    restart: unless-stopped
+    env_file: .env
+    # environment:
+    #   REPORT_INTERVAL_SECONDS: 3600   # overrides config.yml
+    volumes:
+      - ./config:/config                  # config.yml + state.json (persistent message ID)
+
+      # ---- Map your drives here (host:container:ro) ----
+      # Linux host:
+      - /:/drives/c:ro
+      - /mnt/media:/drives/d:ro
+      # Windows host (Docker Desktop), use forward slashes:
+      # - C:/:/drives/c:ro
+      # - D:/:/drives/d:ro
+      # Network share via the named volume below:
+      - nas:/drives/nas:ro
+
+# Optional: mount an SMB/CIFS share directly (e.g. what Windows calls a mapped
+# network drive). Remove if you mount shares on the host instead.
+volumes:
+  nas:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: "//192.168.1.10/share"
+      o: "username=user,password=pass,vers=3.0,ro"
