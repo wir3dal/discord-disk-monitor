@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>discord-disk-monitor</Name>
+  <Repository>ghcr.io/wir3dal/discord-disk-monitor:latest</Repository>
+  <Registry>https://github.com/wir3dal/discord-disk-monitor/pkgs/container/discord-disk-monitor</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/wir3dal/discord-disk-monitor/issues</Support>
+  <Project>https://github.com/wir3dal/discord-disk-monitor</Project>
+  <Overview>Posts used, free and total space for your array, cache pools and disks to Discord, with a capacity bar per drive. Keeps one message up to date (edited every hour) instead of spamming the channel.[br][br]Every path you map under /drives is reported as a drive named after its folder. Add more with "Add another Path" (e.g. /mnt/disk1 -> /drives/Disk 1).</Overview>
+  <Category>Tools: Status:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/wir3dal/discord-disk-monitor/main/unraid/discord-disk-monitor.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/wir3dal/discord-disk-monitor/main/unraid/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Description>Posts disk usage for your Unraid array, cache pools and disks to a persistent Discord message.</Description>
+  <Config Name="Discord Bot Token" Target="DISCORD_BOT_TOKEN" Default="" Mode="" Description="Bot token from the Discord Developer Portal." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Discord Channel ID" Target="DISCORD_CHANNEL_ID" Default="" Mode="" Description="Right-click the channel in Discord (Developer Mode on) and choose Copy Channel ID." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Report Interval (seconds)" Target="REPORT_INTERVAL_SECONDS" Default="3600" Mode="" Description="How often the message is refreshed." Type="Variable" Display="always" Required="false" Mask="false">3600</Config>
+  <Config Name="Array" Target="/drives/Array" Default="/mnt/user" Mode="ro" Description="Unraid array (all user shares). The folder name after /drives/ is the name shown in Discord." Type="Path" Display="always" Required="false" Mask="false">/mnt/user</Config>
+  <Config Name="Cache" Target="/drives/Cache" Default="/mnt/cache" Mode="ro" Description="Cache pool. Delete this path if you have no pool named cache." Type="Path" Display="always" Required="false" Mask="false">/mnt/cache</Config>
+  <Config Name="AppData" Target="/config" Default="/mnt/user/appdata/discord-disk-monitor" Mode="rw" Description="Stores the Discord message ID and an optional config.yml." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/discord-disk-monitor</Config>
+  <Config Name="Warning %" Target="WARN_PERCENT" Default="80" Mode="" Description="Drive turns yellow at or above this usage." Type="Variable" Display="advanced" Required="false" Mask="false">80</Config>
+  <Config Name="Critical %" Target="CRITICAL_PERCENT" Default="90" Mode="" Description="Drive turns red at or above this usage." Type="Variable" Display="advanced" Required="false" Mask="false">90</Config>
+  <Config Name="Units" Target="UNITS" Default="decimal|binary" Mode="" Description="decimal = TB, matching drive labels and the Unraid UI. binary = TiB, matching Windows." Type="Variable" Display="advanced" Required="false" Mask="false">decimal</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Owner of files written to appdata." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group of files written to appdata." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>
